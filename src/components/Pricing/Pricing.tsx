@@ -7,6 +7,9 @@ import { asset } from '../../lib/asset'
 
 const A = asset('/assets/pricing2')
 
+// Базовый тариф временно скрыт; чтобы вернуть блок и окно тарифа, поставить true.
+const SHOW_BASIC = false
+
 const BONUS = [
   'Лукиномика отношений',
   'Здоровье и спорт',
@@ -115,28 +118,61 @@ export function Pricing() {
                 </li>
               </ul>
             </div>
+
+            <div className="pr-box pr-installment">
+              <div className="pr-inst-l">
+                <p className="pr-inst-title">Рассрочка</p>
+                <div className="pr-inst-text">
+                  <p className="pr-t">Первый платеж только через 30 дней</p>
+                  <p className="pr-s pr-s--319">
+                    Есть время получить первые заказы и оплачивать рассрочку с заработанных денег
+                  </p>
+                </div>
+              </div>
+              <div className="pr-inst-r">
+                <p className="pr-inst-note">без % и переплат</p>
+                <div className="pr-banks">
+                  <span className="pr-bank pr-bank--a">
+                    <img src={`${A}/bank-a.png`} alt="Т-Банк" />
+                  </span>
+                  <span className="pr-bank pr-bank--b">
+                    <img src={`${A}/bank-b.png`} alt="Сбер" />
+                  </span>
+                  <span className="pr-bank pr-bank--c">
+                    <img src={`${A}/bank-c.png`} alt="Яндекс Сплит" />
+                  </span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </article>
 
-      <div className="pr-more">
-        <div className="pr-more-text">
-          <p className="pr-more-1">
-            Нужен только доступ к урокам?{' '}
-            <br className="pr-mbr" />
-            Базовая подписка
-          </p>
-          <p className="pr-more-2">
-            12 направлений, уроки без личных разборов
-          </p>
+      {SHOW_BASIC ? (
+        <div className="pr-more">
+          <div className="pr-more-text">
+            <p className="pr-more-1">
+              Нужен только доступ к урокам?{' '}
+              <br className="pr-mbr" />
+              Базовая подписка
+            </p>
+            <p className="pr-more-2">
+              12 направлений, уроки без личных разборов
+            </p>
+          </div>
+          <button type="button" className="pr-access" onClick={openModal}>
+            Смотреть тариф
+            <span className="pr-chev">
+              <img src={`${A}/chevron.svg`} alt="" />
+            </span>
+          </button>
         </div>
-        <button type="button" className="pr-access" onClick={openModal}>
-          Смотреть тариф
-          <span className="pr-chev">
-            <img src={`${A}/chevron.svg`} alt="" />
-          </span>
-        </button>
-      </div>
+      ) : (
+        <div className="pr-stat">
+          <p className="pr-stat-t">87% студентов находят первые заказы в первый месяц</p>
+          <p className="pr-stat-s">Оплачивают рассрочку с заработанных средств.</p>
+        </div>
+      )}
 
       {open && <Suspense fallback={null}><BasicModal closing={closing} onClose={closeModal} /></Suspense>}
     </section>

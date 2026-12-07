@@ -63,7 +63,7 @@
 .pr-pay {
   position: absolute;
   left: 50%;
-  top: calc(520 * var(--u));
+  top: calc(642 * var(--u));
   transform: translateX(-50%);
   width: calc(716 * var(--u));
   height: calc(62 * var(--u));
@@ -346,9 +346,20 @@
 
 .pr-inst-r {
   flex: none;
+  width: calc(201 * var(--u));
+  height: calc(78 * var(--u));
   display: flex;
   flex-direction: column;
+  justify-content: center;
   gap: calc(16 * var(--u));
+}
+
+.pr-inst-note {
+  margin: 0;
+  font-size: calc(12 * var(--u));
+  line-height: 1.19;
+  letter-spacing: calc(-0.24 * var(--u));
+  color: #7f7f7f;
 }
 
 .pr-inst-price {
@@ -451,6 +462,33 @@
   font-size: calc(14 * var(--u));
 }
 
+.pr-stat {
+  position: absolute;
+  left: 50%;
+  top: calc(744 * var(--u));
+  transform: translateX(-50%);
+  width: calc(447 * var(--u));
+  display: flex;
+  flex-direction: column;
+  gap: calc(4 * var(--u));
+  text-align: center;
+  line-height: 1.3;
+}
+
+.pr-stat p {
+  margin: 0;
+}
+
+.pr-stat-t {
+  font-weight: 500;
+  font-size: calc(14 * var(--u));
+}
+
+.pr-stat-s {
+  font-size: calc(12 * var(--u));
+  color: #7f7f7f;
+}
+
 .pr-more-text p {
   margin: 0;
 }
@@ -529,6 +567,7 @@
   .pr-heading,
   .pr-card,
   .pr-more,
+  .pr-stat,
   .pr-pay {
     position: relative;
     left: auto;
@@ -576,13 +615,23 @@
     display: inline;
   }
 
+  .pr-stat {
+    order: 4;
+    width: calc(253 * var(--u));
+    margin-top: calc(24 * var(--u));
+  }
+
+  .pr-stat-t {
+    font-size: calc(16 * var(--u));
+  }
+
+  .pr-stat-s {
+    font-size: calc(14 * var(--u));
+  }
+
   .pr-top {
     height: auto;
-    min-height: calc(99 * var(--u));
     padding: calc(12 * var(--u)) calc(8 * var(--u));
-    flex-direction: column;
-    align-items: stretch;
-    justify-content: center;
     gap: calc(4 * var(--u));
   }
 
@@ -631,10 +680,9 @@
     grid-area: title;
   }
 
-  .pr-inst-price {
+  .pr-inst-note {
     grid-area: price;
-    width: auto;
-    text-align: left;
+    align-self: center;
   }
 
   .pr-banks {
