@@ -172,12 +172,12 @@ export function Story() {
             </h2>
             <div className="sy-badges">
               <div className="sy-col">
-                <Badge n={1} text="Маршрут" />
-                <Badge n={2} text="Разборы наставников" />
+                <Badge n={1} d={1} text="Маршрут" />
+                <Badge n={2} d={3} text="Разборы наставников" />
               </div>
               <div className="sy-col">
-                <Badge n={3} text="Практику" />
-                <Badge n={4} text="Сильное окружение" />
+                <Badge n={3} d={2} text="Практику" />
+                <Badge n={4} d={4} text="Сильное окружение" />
               </div>
             </div>
           </div>
@@ -244,11 +244,13 @@ export function Story() {
   )
 }
 
-function Badge({ n, text }: { n: number; text: string }) {
+// n: цифра на мобилке (в колонку, 1-2-3-4); d: цифра на десктопе (в макете там нумерация идёт по строкам).
+function Badge({ n, d, text }: { n: number; d: number; text: string }) {
   return (
     <div className="sy-badge">
       <span className="sy-num">
-        <img src={`${A}/d${n}.png`} alt="" />
+        <img className="sy-nd" src={`${A}/d${d}.png`} alt="" />
+        <img className="sy-nm" src={`${A}/d${n}.png`} alt="" />
       </span>
       <span className="sy-bt">{text}</span>
     </div>

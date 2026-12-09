@@ -179,6 +179,10 @@
   object-fit: cover;
 }
 
+.sy-nm {
+  display: none;
+}
+
 .sy-bt {
   font-size: calc(20 * var(--u));
   line-height: 1.3;
@@ -519,6 +523,14 @@
   .sy-badges {
     flex-direction: column;
     gap: calc(12 * var(--u));
+  }
+
+  .sy-nd {
+    display: none;
+  }
+
+  .sy-num .sy-nm {
+    display: block;
   }
 
   .sy-col {
