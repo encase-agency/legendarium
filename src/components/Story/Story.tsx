@@ -248,7 +248,7 @@ function Badge({ n, text }: { n: number; text: string }) {
   return (
     <div className="sy-badge">
       <span className="sy-num">
-        <img src={`${A}/n${n}.png`} alt="" />
+        <img src={`${A}/d${n}.png`} alt="" />
       </span>
       <span className="sy-bt">{text}</span>
     </div>
